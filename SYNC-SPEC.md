@@ -35,3 +35,18 @@ id、title、valueLine、category、difficulty（入门/进阶/高阶）、score
 ## 写入口分工
 - 数据生产只有 Muse 一个写入口（看板采集 → 组包 → 直发）。本地 Antigravity 只优化网站本身，不跑入库、不手改生成物（fallback、case/、sitemap、en 预渲染卡片均为 sync-site-seo.js 生成）。
 - GTM：grokbot 暂无独立 GTM 容器，sync-site-seo.js 的 GA_SNIPPET 为空、injectGA 为空操作；建好容器后填回片段即可（参考 muse 站 GTM-5GG9VBGS 的做法，GSC 验证可走 GTM）。
+
+## 页脚友情链接（2026-11-26 狗爸爸定版，12 条）
+- 名单与顺序以狗爸爸 2026-11-26 给的为准，中英各一套显示名，写在 `sync-site-seo.js` 的 `FOOTER_LINKS_HTML_ZH` / `FOOTER_LINKS_HTML_EN` 模板源头，同步自动注入中英首页与全部详情页，不得手改生成页：
+  1. 摸鱼杂货店 / Moyu News — https://www.moyunews.com/
+  2. Muse实战案例库 / Muse Case — https://muse.itis.chat/
+  3. 免费开源数字资源 / itis Free — https://free.itis.chat/
+  4. 搞钱实验室 / Money Lab — https://m.ucncn.cn/
+  5. 小游戏大全 / Mini Games — https://doin.win/
+  6. AI资源导航 / AI Navigation — https://itis.chat/
+  7. 薅羊毛日报 / Deals Daily — https://hao.itis.chat/
+  8. GrokBot实战案例 / GrokBot Case — https://grokbot.itis.chat/
+  9. 专注时钟&倒计时 / Focus Clock — https://time.ucncn.cn/
+  10. 不烧心免费工具 / Free Tools — http://tools.ucncn.cn
+  11. 太空偷窥局 / Space Peep Bureau — http://star.ucncn.cn
+  12. AI小微产品雷达 / AI Micro-Product Radar — https://xianyu.itis.chat/

@@ -50,23 +50,43 @@ const FOOTER_LINKS_HTML_ZH = `        <div class="footer-links">
           <a href="https://itis.chat/" target="_blank" rel="noopener noreferrer">AI资源导航</a>
           <span class="footer-links-sep">&bull;</span>
           <a href="https://hao.itis.chat/" target="_blank" rel="noopener noreferrer">薅羊毛日报</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener noreferrer">GrokBot实战案例</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener noreferrer">专注时钟&amp;倒计时</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="http://tools.ucncn.cn" target="_blank" rel="noopener noreferrer">不烧心免费工具</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="http://star.ucncn.cn" target="_blank" rel="noopener noreferrer">太空偷窥局</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener noreferrer">AI小微产品雷达</a>
         </div>`;
 
 const FOOTER_LINKS_HTML_EN = `        <div class="footer-links">
           <span class="footer-links-label">Friendly Links:</span>
-          <a href="https://www.moyunews.com/" target="_blank" rel="noopener noreferrer">MoyuNews</a>
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener noreferrer">Moyu News</a>
           <span class="footer-links-sep">&bull;</span>
-          <a href="https://muse.itis.chat/" target="_blank" rel="noopener noreferrer">Muse Case Library</a>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener noreferrer">Muse Case</a>
           <span class="footer-links-sep">&bull;</span>
-          <a href="https://free.itis.chat/" target="_blank" rel="noopener noreferrer">ITIS Free</a>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener noreferrer">itis Free</a>
           <span class="footer-links-sep">&bull;</span>
-          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener noreferrer">MoneyLab</a>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener noreferrer">Money Lab</a>
           <span class="footer-links-sep">&bull;</span>
-          <a href="https://doin.win/" target="_blank" rel="noopener noreferrer">Free Mini Games</a>
+          <a href="https://doin.win/" target="_blank" rel="noopener noreferrer">Mini Games</a>
           <span class="footer-links-sep">&bull;</span>
           <a href="https://itis.chat/" target="_blank" rel="noopener noreferrer">AI Navigation</a>
           <span class="footer-links-sep">&bull;</span>
           <a href="https://hao.itis.chat/" target="_blank" rel="noopener noreferrer">Deals Daily</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener noreferrer">GrokBot Case</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener noreferrer">Focus Clock</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="http://tools.ucncn.cn" target="_blank" rel="noopener noreferrer">Free Tools</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="http://star.ucncn.cn" target="_blank" rel="noopener noreferrer">Space Peep Bureau</a>
+          <span class="footer-links-sep">&bull;</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener noreferrer">AI Micro-Product Radar</a>
         </div>`;
 
 function injectFooterLinks(html, isEn = false) {
