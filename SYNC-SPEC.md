@@ -50,3 +50,8 @@ id、title、valueLine、category、difficulty（入门/进阶/高阶）、score
   10. 不烧心免费工具 / Free Tools — http://tools.ucncn.cn
   11. 太空偷窥局 / Space Peep Bureau — http://star.ucncn.cn
   12. AI小微产品雷达 / AI Micro-Product Radar — https://xianyu.itis.chat/
+
+## Adsterra 广告位（2026-12-18 狗爸爸定版）
+- 用 4 个：Native Banner（中英首页案例网格下方）、728x90/320x50 响应式配对（首页 Native 下方，JS 按屏幕宽度 ≥768 二选一注入，两代码共用 atOptions 全局变量不可同时写进页面）、300x250（全部案例详情页正文之后、页脚之前）。
+- 不用：Popunder、Social Bar、Smartlink、160x600、160x300、468x60。
+- 代码常量在 sync-site-seo.js（AD_NATIVE_HTML / AD_BANNER_DESKTOP / AD_BANNER_MOBILE / AD_RECT_HTML），改广告只改常量并重跑 sync；勿手改生成页。每块带「广告 / Sponsored」标识，style.css 预留高度防跳动（Native 200px、横幅 90/50px、300x250 为 250px）。

@@ -103,6 +103,76 @@ function injectFooterLinks(html, isEn = false) {
   );
 }
 
+// Adsterra 广告位（2026-12-18 狗爸爸定版：用 Native + 728x90/320x50 响应式配对 + 300x250；
+// Popunder/Social Bar/Smartlink/160x600/160x300/468x60 不用。改广告只改这里的常量，勿手改生成页。）
+const AD_NATIVE_HTML = `<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/8bd8c1d276b0fd4595c82a4528360206"></script>
+<div id="container-8bd8c1d276b0fd4595c82a4528360206"></div>`;
+const AD_BANNER_DESKTOP = { key: 'be87c8b7a8405679f1b80d7201c89dd4', width: 728, height: 90 };
+const AD_BANNER_MOBILE = { key: '8b1d925c4ef1a1541f43572ccfe975cb', width: 320, height: 50 };
+const AD_RECT_HTML = `<script>
+  atOptions = {
+    'key' : 'f0b3ccfe55ea9371c3bcb64b854cab6c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/f0b3ccfe55ea9371c3bcb64b854cab6c"></script>`;
+
+function adLabel(isEn) {
+  return isEn ? 'Sponsored' : '广告';
+}
+
+// 首页广告区：Native + 横幅配对（728/320 共用 atOptions 全局变量，按屏幕宽度 JS 二选一注入）
+function homepageAdsHtml(isEn = false) {
+  return `<!-- adsterra-ads:start -->
+    <section class="ad-section" aria-label="${adLabel(isEn)}">
+      <div class="ad-slot ad-native">
+        <span class="ad-label">${adLabel(isEn)}</span>
+        ${AD_NATIVE_HTML}
+      </div>
+      <div class="ad-slot ad-banner">
+        <span class="ad-label">${adLabel(isEn)}</span>
+        <div id="ad-banner-slot"></div>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var w = window.innerWidth || document.documentElement.clientWidth;
+        var cfg = w >= 768
+          ? { key: '${AD_BANNER_DESKTOP.key}', width: ${AD_BANNER_DESKTOP.width}, height: ${AD_BANNER_DESKTOP.height} }
+          : { key: '${AD_BANNER_MOBILE.key}', width: ${AD_BANNER_MOBILE.width}, height: ${AD_BANNER_MOBILE.height} };
+        window.atOptions = { key: cfg.key, format: 'iframe', height: cfg.height, width: cfg.width, params: {} };
+        var s = document.createElement('script');
+        s.src = 'https://bauval.org/22/' + cfg.key;
+        s.setAttribute('data-cfasync', 'false');
+        document.getElementById('ad-banner-slot').appendChild(s);
+      })();
+    </script>
+    <!-- adsterra-ads:end -->`;
+}
+
+// 详情页广告区：300x250 一块（正文之后、页脚之前）
+function detailAdHtml() {
+  return `<!-- adsterra-ads:start -->
+    <section class="ad-section" aria-label="广告">
+      <div class="ad-slot ad-rect">
+        <span class="ad-label">广告</span>
+        ${AD_RECT_HTML}
+      </div>
+    </section>
+    <!-- adsterra-ads:end -->`;
+}
+
+function injectHomepageAds(html, isEn = false) {
+  const block = homepageAdsHtml(isEn);
+  if (html.includes('<!-- adsterra-ads:start -->')) {
+    return html.replace(/<!-- adsterra-ads:start -->[\s\S]*?<!-- adsterra-ads:end -->/, block);
+  }
+  return html.replace(/(<footer class="site-footer">)/i, `${block}\n\n    $1`);
+}
+
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -463,6 +533,8 @@ ${GA_SNIPPET}
       </div>
     </main>
 
+${detailAdHtml()}
+
     <footer class="site-footer">
       <div class="footer-content">
 ${FOOTER_LINKS_HTML_ZH}
@@ -612,6 +684,7 @@ ${FOOTER_LINKS_HTML_ZH}
   indexHtml = injectGA(indexHtml);
   indexHtml = injectPaginationPlaceholder(indexHtml);
   indexHtml = injectFooterLinks(indexHtml, false);
+  indexHtml = injectHomepageAds(indexHtml, false);
 
   fs.writeFileSync(path.join(rootDir, 'index.html'), indexHtml);
   console.log('✅ index.html SEO、GA 统计与 Schema 更新完毕');
@@ -718,6 +791,7 @@ ${FOOTER_LINKS_HTML_ZH}
   enIndexHtml = injectGA(enIndexHtml);
   enIndexHtml = injectPaginationPlaceholder(enIndexHtml);
   enIndexHtml = injectFooterLinks(enIndexHtml, true);
+  enIndexHtml = injectHomepageAds(enIndexHtml, true);
 
   fs.writeFileSync(path.join(rootDir, 'en', 'index.html'), enIndexHtml);
   console.log('✅ en/index.html SEO、GA 统计、Schema 与预渲染文章卡片更新完毕');

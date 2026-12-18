@@ -1551,3 +1551,34 @@ body {
     padding: 10px 16px;
   }
 }
+
+/* Adsterra 广告位（2026-12-18 定版）：预留高度防页面跳动，带小号标识 */
+.ad-section {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.ad-slot {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ad-label {
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #a39e93;
+  margin-bottom: 6px;
+}
+.ad-native { min-height: 200px; }
+.ad-banner { min-height: 90px; }
+.ad-rect { min-height: 250px; max-width: 300px; }
+@media (max-width: 767px) {
+  .ad-banner { min-height: 50px; }
+}
